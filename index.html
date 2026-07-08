@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inkwell — A modern place to read & write</title>
+    <meta name="description"
+        content="Inkwell is a clean, modern blogging platform. Discover great stories or publish your own in minutes." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="responsive.css" />
+</head>
+
+<body>
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html"><i data-lucide="feather" class="icon"></i> Inkwell</a>
+            <div class="nav-links">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="dashboard.html" data-auth="user">Dashboard</a>
+                <a class="nav-link" href="create-post.html" data-auth="user">Write</a>
+            </div>
+            <div class="nav-actions">
+                <a class="btn btn-ghost hidden" href="login.html" data-auth="guest">Log in</a>
+                <a class="btn btn-primary hidden" href="register.html" data-auth="guest">Get started</a>
+                <a class="btn btn-outline hidden" href="create-post.html" data-auth="user"><i data-lucide="plus"
+                        class="icon"></i> New post</a>
+                <button class="btn btn-ghost hidden" data-auth="user" data-action="logout"><i data-lucide="log-out"
+                        class="icon"></i></button>
+                <button class="nav-toggle" aria-label="Toggle menu"><i data-lucide="menu" class="icon"></i></button>
+            </div>
+        </div>
+    </nav>
+    <header class="hero">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="container">
+            <span class="hero-eyebrow"><i data-lucide="sparkles" style="width:14px;height:14px"></i> Words worth
+                reading</span>
+            <h1>Where ideas find their voice.</h1>
+            <p>Read thoughtful stories from writers everywhere — or start publishing your own in minutes with a
+                beautifully simple editor.</p>
+            <div class="hero-cta">
+                <a class="btn btn-primary" href="register.html">Start writing <i data-lucide="arrow-right"
+                        class="icon"></i></a>
+                <a class="btn btn-outline" href="#latest">Browse articles</a>
+            </div>
+        </div>
+    </header>
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2>Featured stories</h2>
+                    <p>Handpicked reads from the community.</p>
+                </div>
+            </div>
+            <div class="grid" id="featured-grid"></div>
+        </div>
+    </section>
+    <section class="section" id="latest">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2>Latest articles</h2>
+                    <p>Fresh off the press.</p>
+                </div>
+            </div>
+            <div class="toolbar">
+                <div class="search-box">
+                    <i data-lucide="search" class="icon"></i>
+                    <input class="input" id="search-input" type="search" placeholder="Search by title…"
+                        aria-label="Search posts" />
+                </div>
+                <select class="select" id="cat-filter" aria-label="Filter by category">
+                    <option value="">All categories</option>
+                </select>
+                <select class="select" id="sort-select" aria-label="Sort">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                </select>
+            </div>
+            <div class="grid" id="latest-grid"></div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a class="brand" href="index.html"><i data-lucide="feather" class="icon"></i> Inkwell</a>
+            <p class="muted">© <span id="year"></span> Inkwell. Built with Firebase.</p>
+        </div>
+    </footer>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@10.16.4/dist/motion.min.js"></script>
+    <script type="module">
+        import { initHome } from "./posts.js";
+        document.getElementById("year").textContent = new Date().getFullYear();
+        initHome();
+    </script>
+</body>
+
+</html>

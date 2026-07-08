@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Write a post — Inkwell</title>
+    <meta name="description" content="Create or edit a blog post with Inkwell's simple rich text editor." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="responsive.css" />
+</head>
+
+<body>
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html"><i data-lucide="feather" class="icon"></i> Inkwell</a>
+            <div class="nav-links">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="dashboard.html">Dashboard</a>
+                <a class="nav-link" href="create-post.html">Write</a>
+            </div>
+            <div class="nav-actions">
+                <a class="btn btn-ghost" href="dashboard.html"><i data-lucide="arrow-left" class="icon"></i> Back</a>
+                <button class="btn btn-ghost" data-action="logout" aria-label="Log out"><i data-lucide="log-out"
+                        class="icon"></i></button>
+                <button class="nav-toggle" aria-label="Toggle menu"><i data-lucide="menu" class="icon"></i></button>
+            </div>
+        </div>
+    </nav>
+    <main class="section">
+        <div class="container editor-wrap">
+            <h1 id="editor-heading" style="margin-bottom:8px">Create Post</h1>
+            <p class="muted" style="margin-bottom:28px">Craft your story and share it with the world.</p>
+            <form id="post-form" novalidate>
+                <div class="field">
+                    <label for="title">Title</label>
+                    <input class="input" id="title" type="text" placeholder="An unforgettable headline" />
+                    <div class="field-error" id="title-error"></div>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="category">Category</label>
+                        <input class="input" id="category" type="text" placeholder="e.g. Technology" />
+                    </div>
+                    <div class="field">
+                        <label for="tags">Tags (comma separated)</label>
+                        <input class="input" id="tags" type="text" placeholder="design, writing, tips" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="image">Featured image URL (optional)</label>
+                    <input class="input" id="image" type="url" placeholder="https://…" />
+                </div>
+                <div class="field">
+                    <label>Content</label>
+                    <div class="toolbar-rt" role="toolbar" aria-label="Formatting">
+                        <button type="button" data-cmd="bold" aria-label="Bold"><i data-lucide="bold"
+                                class="icon"></i></button>
+                        <button type="button" data-cmd="italic" aria-label="Italic"><i data-lucide="italic"
+                                class="icon"></i></button>
+                        <button type="button" data-cmd="underline" aria-label="Underline"><i data-lucide="underline"
+                                class="icon"></i></button>
+                        <button type="button" data-cmd="formatBlock" data-value="h2" aria-label="Heading"><i
+                                data-lucide="heading-1" class="icon"></i></button>
+                        <button type="button" data-cmd="formatBlock" data-value="h3" aria-label="Subheading"><i
+                                data-lucide="heading-2" class="icon"></i></button>
+                        <button type="button" data-cmd="formatBlock" data-value="blockquote" aria-label="Quote"><i
+                                data-lucide="quote" class="icon"></i></button>
+                        <button type="button" data-cmd="insertUnorderedList" aria-label="Bullet list"><i
+                                data-lucide="list" class="icon"></i></button>
+                        <button type="button" data-cmd="insertOrderedList" aria-label="Numbered list"><i
+                                data-lucide="list-ordered" class="icon"></i></button>
+                        <button type="button" data-cmd="createLink" aria-label="Link"><i data-lucide="link"
+                                class="icon"></i></button>
+                    </div>
+                    <div class="rt-editor" id="rt-editor" contenteditable="true" role="textbox" aria-multiline="true"
+                        data-placeholder="Start writing your story…"></div>
+                    <div class="word-count" id="word-count">0 words · 1 min read</div>
+                    <div class="field-error" id="content-error"></div>
+                </div>
+                <div class="editor-actions">
+                    <button class="btn btn-primary" type="submit"><i data-lucide="send" class="icon"></i>
+                        Publish</button>
+                    <button class="btn btn-outline" id="save-draft" type="button"><i data-lucide="save"
+                            class="icon"></i> Save draft</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@10.16.4/dist/motion.min.js"></script>
+    <script type="module">
+        import { initEditor } from "./posts.js";
+        import { refreshIcons } from "./app.js";
+        initEditor();
+        // Force icons to render after editor loads
+        setTimeout(refreshIcons, 200);
+    </script>
+</body>
+
+</html>

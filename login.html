@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in — Inkwell</title>
+    <meta name="description" content="Log in to your Inkwell account to write and manage your blog posts." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="responsive.css" />
+</head>
+
+<body>
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html"><i data-lucide="feather" class="icon"></i> Inkwell</a>
+            <div class="nav-actions">
+                <a class="btn btn-ghost" href="index.html">Home</a>
+                <a class="btn btn-outline" href="register.html">Get started</a>
+            </div>
+        </div>
+    </nav>
+    <main class="auth-wrap">
+        <div class="auth-card reveal" style="opacity:1">
+            <h1>Welcome back</h1>
+            <p class="sub">Log in to continue to your dashboard.</p>
+            <form id="login-form" novalidate>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input class="input" id="email" type="email" autocomplete="email" placeholder="you@example.com" />
+                    <div class="field-error" id="email-error"></div>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input class="input" id="password" type="password" autocomplete="current-password"
+                        placeholder="••••••••" />
+                    <div class="field-error" id="password-error"></div>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit">Log in</button>
+            </form>
+            <p class="form-foot">Don't have an account? <a href="register.html">Sign up</a></p>
+        </div>
+    </main>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@10.16.4/dist/motion.min.js"></script>
+    <script type="module">
+        import { initLogin, redirectIfAuthed } from "./auth.js";
+        import { isFirebaseConfigured } from "./firebase-config.js";
+        if (isFirebaseConfigured) redirectIfAuthed();
+        initLogin();
+    </script>
+</body>
+
+</html>
